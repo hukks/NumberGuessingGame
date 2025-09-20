@@ -37,6 +37,56 @@ public class GameActivity2 extends AppCompatActivity {
         fourdigit= getIntent().getBooleanExtra("four", false);
 
 
+        if(twodigit){
+            Random= r.nextInt( 90)+10;
+        }
+        if(threedigit){
+            Random= r.nextInt( 900)+100;
+        }
+
+        if(fourdigit){
+            Random= r.nextInt( 9000)+100;
+        }
+        confirm.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String guess = edittextguess.getText().toString();
+                if(guess.equals(""))
+                {
+                    Toast.makeText(GameActivity2.this, "pls eneter a text",Toast.LENGTH_LONG).show();
+                }
+                else {
+                    left.setVisibility(View.VISIBLE);
+                    right.setVisibility(View.VISIBLE);
+                    hint.setVisibility(View.VISIBLE);
+                    remainingright--;
+
+                    int userguess= Integer.parseInt(guess);
+
+                    left.setText(guess);
+                    right.setText(remainingright);
+
+                    if(random == userguess) {
+                        hint.setText("yourr guess is rightt!!");
+                    }
+
+                    if (random> userguess){
+                        hint.setText("increase your guess");
+                    }
+                    if (random < userguess){
+
+                        hint.setText("lower your guess");
+                    }
+
+                    if ( remainingright==0){
+
+                        edittextguess.setText("");
+                    }
+                }
+            }
+        });
+
+
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
