@@ -68,7 +68,21 @@ public class GameActivity2 extends AppCompatActivity {
 
                     if(random == userguess) {
                         hint.setText("yourr guess is rightt!!");
-                    }
+
+                        AlertDialog.Builder builder = new AlertDialog.Builder(GameActivity2.this);
+                    builder.setTitle("number guessing game");
+                    builder.setCancelable(false);
+                    builder.setMessage("Congratulations. your guess is correct." +
+                            "Would you like to play again?");
+                    builder.setPositiveButton("YES", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            Intent intent = new Intent(GameActivity2.this,SplashActivity.class);
+                            startActivity(intent);
+                            finish();
+                        }
+                    });
+
 
                     if (random> userguess){
                         hint.setText("increase your guess");
