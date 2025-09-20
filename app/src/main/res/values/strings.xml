@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">number guessinggame</string>
+    <string name="text">please select the number of digits.
+        the number of digits i keep in mind and
+        the number you choose should be same.
+        do not forget you have 10 chances.</string>
+    <string name="button">START</string>
+</resources>
